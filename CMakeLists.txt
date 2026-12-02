@@ -21,7 +21,7 @@ endforeach()
 FetchContent_Declare(JoltPhysics GIT_REPOSITORY https://github.com/jrouwe/JoltPhysics GIT_TAG v5.3.0 SOURCE_SUBDIR Build)
 FetchContent_MakeAvailable(JoltPhysics)
 # MinHook (BSD-2): the GPU probe's code hooks (gpuprobe.cpp).
-FetchContent_Declare(minhook GIT_REPOSITORY https://github.com/TsudaKageyu/minhook.git GIT_TAG master GIT_SHALLOW TRUE
+FetchContent_Declare(minhook GIT_REPOSITORY https://github.com/TsudaKageyu/minhook.git GIT_TAG 1e2fe868bfae031db0013b4a51b73bd294ec23d6
     SOURCE_SUBDIR headers-only)
 FetchContent_MakeAvailable(minhook)
 
