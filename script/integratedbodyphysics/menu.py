@@ -1,4 +1,4 @@
-"""Integrated Body Physics: the mod's own settings menu in game dialogs, for players without the Sims 4 VR
+"""Integrated Body Physics: the mod's own settings menu in game dialogs, for players without the Plumbob VR
 mod (whose debug menu shows the same pages). Opens with the menu key ('.' unless changed in the menu) or the
 console command "ibp menu". The pages come from the DLL (docs/MENU-EXPORT.md)."""
 POLL_SECONDS = 0.1

@@ -12,7 +12,7 @@
 //           IASetInputLayout (17), DrawIndexedInstanced (20): these by patching
 //           the functions' code (MinHook, 0.11.10), as the game's contexts carry
 //           their own vtable copies
-// Sims 4 VR code-patches Present, OMSetRenderTargets and ClearDepthStencilView,
+// Plumbob VR code-patches Present, OMSetRenderTargets and ClearDepthStencilView,
 // none of these.
 //
 // What it writes:
