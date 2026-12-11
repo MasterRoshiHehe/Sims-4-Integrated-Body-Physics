@@ -1,4 +1,4 @@
-// The settings menu, for the Sims 4 VR debug menu and this mod's own menu (ibp_menu(), docs/MENU-EXPORT.md).
+// The settings menu, for the Plumbob VR debug menu and this mod's own menu (ibp_menu(), docs/MENU-EXPORT.md).
 // One row per line, fields separated by TABs: keep the TABs when editing.
 LR"IBP(page	main		Integrated Body Physics
 switch	main	Physics on	on		Turns all body physics on or off, for every Sim.

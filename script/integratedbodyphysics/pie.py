@@ -16,7 +16,7 @@ The butt is left out on purpose (user: act as if it doesn't exist for now).
 
 The submenus are pie menu categories from integratedbodyphysics.package (tools/
 build_package.py). Far Sims aren't called over (vr_from_afar, read by the
-Sims 4 VR mod's reach gate). Only on Sims that jiggle (young adult and up,
+Plumbob VR mod's reach gate). Only on Sims that jiggle (young adult and up,
 feminine frame). Switch: outfit_pie in integratedbodyphysics.ini (debug menu: Jiggle >
 Body Physics on Sims).
 """

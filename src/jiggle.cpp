@@ -10,7 +10,7 @@
 // instruction. We point that call at our function, which moves the jiggle
 // bones in the pose's local joint array and then calls whatever the call went
 // to before. The function itself is left untouched, so another mod that hooks
-// it (the Sims 4 VR mod does, and checks its first bytes) still works, in
+// it (the Plumbob VR mod does, and checks its first bytes) still works, in
 // either load order.
 #include <windows.h>
 #include <tlhelp32.h>
@@ -60,7 +60,7 @@ void logLine(const char* fmt, ...) {
 
 // ---------------------------------------------------------------------------
 // Settings: integratedbodyphysics.ini (shipped), then integratedbodyphysics_user.ini (what was
-// changed while playing: the console command or the Sims 4 VR debug menu,
+// changed while playing: the console command or the Plumbob VR debug menu,
 // through ibp_set). All live.
 
 struct Value {
@@ -120,7 +120,7 @@ Value g_values[] = {
     // these, and its own grab_curl for the rest of the body (user 2026-10-17 14:21Z).
     {"breast_grab_curl", 0.45f, {0.45f}},
     {"butt_grab_curl", 0.45f, {0.45f}},
-    // Windows key code that opens this mod's own menu when the Sims 4 VR mod isn't loaded (190 = '.', user
+    // Windows key code that opens this mod's own menu when the Plumbob VR mod isn't loaded (190 = '.', user
     // 2026-10-17 16:09Z).
     {"menu_key", 190, {190}},
     // 1 at game start: the read-only GPU probe logs how the game draws Sims (gpuprobe.cpp; research for the
@@ -691,7 +691,7 @@ constexpr size_t kActorPosition = 0x2e0, kActorRotation = 0x2f0, kActorScale = 0
 constexpr uint32_t kMaxJoints = 200;
 
 using PoseToJointsFn = void (*)(void* actor, void* pose);
-using HandsFn = int (*)(float* out, unsigned long long* held);  // the Sims 4 VR mod's s4vr_hands
+using HandsFn = int (*)(float* out, unsigned long long* held);  // the Plumbob VR mod's s4vr_hands
 using ModelTransformFn = Xf* (*)(void* pose, Xf* out, uint32_t joint, void* extra);
 using JointIndexFn = uint32_t (*)(void* skeleton, uint32_t hash);
 using JointCountFn = uint32_t (*)(void* skeleton);
@@ -1032,7 +1032,7 @@ void shapeBone(Xf& local, Vec3 move, Vec3 press, float swing, float squish, floa
 
 // Your Sim's forearms, palms and fingers (user 2026-10-15 03:18Z: the VR hands
 // touching other Sims' breasts, PLANCK-style): taken after the game and the
-// Sims 4 VR arm IK posed your Sim, and added to every other Sim's physics
+// Plumbob VR arm IK posed your Sim, and added to every other Sim's physics
 // world as parts 6-11 while they are within reach.
 const char* const kYourEnds[jig::phys::kParts - kOwnParts][2] = {
     {"b__L_Forearm__", "b__L_Hand__"}, {"b__R_Forearm__", "b__R_Hand__"}, {"b__L_Hand__", "b__L_Mid0__"},
@@ -1087,7 +1087,7 @@ void captureYourHands(uint8_t* actor, uint8_t* pose) {
         g_you.ok[k] = true;
     }
     // Holding (user 2026-10-15 05:40Z): grip and trigger pressed together on that controller, read from the
-    // Sims 4 VR mod (s4vr_hands: per hand valid, palm, orientation, grip, trigger).
+    // Plumbob VR mod (s4vr_hands: per hand valid, palm, orientation, grip, trigger).
     static HandsFn hands = nullptr;
     static ULONGLONG lookedAt = 0, readAt = 0;
     static bool pressed[2] = {};
@@ -1135,7 +1135,7 @@ void yourHandsInto(jig::phys::Input& in, Vec3 her) {
     ReleaseSRWLockShared(&g_you.lock);
 }
 
-// After the game (and any other mod, like the Sims 4 VR arm IK) has posed the
+// After the game (and any other mod, like the Plumbob VR arm IK) has posed the
 // Sim: where its arms are, for the physics.
 void publishArms(uint8_t* actor, uint8_t* pose, int slotIndex) {
     Slot& slot = g_slots[slotIndex];
@@ -1244,7 +1244,7 @@ int jiggle(uint8_t* actor, uint8_t* pose, SimLook look) {
             std::memcpy(&s.base, &locals[j], sizeof(Xf));
         s.written = false;
     }
-    // A Sim the Sims 4 VR mod has as a ragdoll (user 2026-10-29: breasts and cloth floated where the standing
+    // A Sim the Plumbob VR mod has as a ragdoll (user 2026-10-29: breasts and cloth floated where the standing
     // body was): the bones stay as the game and the ragdoll pose them, so they follow the falling body. The
     // springs start afresh when it is over.
     {
@@ -1710,7 +1710,7 @@ void install() {
 }
 
 // ---------------------------------------------------------------------------
-// The mod's own menu, for players without the Sims 4 VR mod (user 2026-10-17 16:09Z): the script opens it
+// The mod's own menu, for players without the Plumbob VR mod (user 2026-10-17 16:09Z): the script opens it
 // with game dialogs when menu_key goes down in the game's window.
 
 const wchar_t kMenu[] =
@@ -1952,7 +1952,7 @@ PyObject* menuKey(PyObject*, PyObject*) {
     return py.PyLong_FromLong(hit && !vrLoaded() ? 1 : 0);
 }
 
-// vr() -> 1 when the Sims 4 VR mod is loaded.
+// vr() -> 1 when the Plumbob VR mod is loaded.
 PyObject* vr(PyObject*, PyObject*) { return py.PyLong_FromLong(vrLoaded() ? 1 : 0); }
 
 // capture(start) -> start 1: wait for the next key; 0: the key pressed since (0 = none yet), and stop.
@@ -1999,7 +1999,7 @@ PyMethodDef methods[] = {
     {"menu", menuText, METH_NOARGS, "menu() -> the menu rows as text"},
     {"set_current", setCurrent, METH_VARARGS, "set_current(Sim id): the frozen Sim the menu's own settings edit; 0 = none"},
     {"menu_key", menuKey, METH_NOARGS, "menu_key() -> 1 once per press of the menu key (not with the VR mod)"},
-    {"vr", vr, METH_NOARGS, "vr() -> 1 when the Sims 4 VR mod is loaded"},
+    {"vr", vr, METH_NOARGS, "vr() -> 1 when the Plumbob VR mod is loaded"},
     {"capture", capture, METH_VARARGS, "capture(1) starts waiting for a key; capture(0) -> the key pressed (0 = none)"},
     {"presets", presetList, METH_NOARGS, "presets() -> the saved preset names, one per line"},
     {"preset", presetCall, METH_VARARGS, "preset(action, name): save | load | delete | exists -> 1 when done"},
@@ -2051,7 +2051,7 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID) {
     return TRUE;
 }
 
-// For other mods (the Sims 4 VR debug menu): read and change a setting by its
+// For other mods (the Plumbob VR debug menu): read and change a setting by its
 // integratedbodyphysics.ini key. 1 = known key.
 extern "C" __declspec(dllexport) int ibp_get(const char* key, float* out) {
     if (simGet(key, out)) return 1;
