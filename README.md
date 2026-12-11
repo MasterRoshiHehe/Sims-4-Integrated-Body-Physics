@@ -2,7 +2,7 @@
 
 Standalone Sims 4 mod: spring physics on the breast bones (`b__CAS_L/R_Breast__`)
 and hip bones (`b__L/R_Skirt__`) of young adult, adult and elder human Sims, NPCs
-included. Separate from the Sims 4 VR mod; works with or without it.
+included. Separate from the Plumbob VR mod; works with or without it.
 
 - `src/jiggle.cpp`: the DLL (also the Python extension module `_claudejiggle`).
   It redirects the one call to the game's pose-to-joints function (found by byte
